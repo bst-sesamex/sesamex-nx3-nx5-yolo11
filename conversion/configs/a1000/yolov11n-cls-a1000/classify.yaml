@@ -1,0 +1,39 @@
+# BSTNNX 8.3.1 compile config for model/a1000/yolov11n-cls-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/yolov11n-cls-a1000/classify.yaml
+# yolov11n-cls for A1000B0 (BSTNNX 8.3.1) -> model/a1000/yolov11n-cls-a1000/
+# ONNX: python3 export_onnx_yolo.py --weights yolo11n-cls.pt --out assets/yolov11n-cls/yolov11n-cls.onnx
+# Calibration: 100 images (ImageNet val, calibration_list_imagenet.txt); prep_calib_images.py --task cls writes them to
+#   calibration_images/yolov11n-cls/ as 224x224 BGR PNG with the runtime preprocess().
+# Quantization: percentile_0.999 calibration (minmax lost > 4 points on this model).
+# Board input is BGR planar uint8; the input stage converts to RGB and scales by 1/256
+#   (0.00390625: the NPU needs a multiple of 2^-12; the export folds 256/255 into conv 0).
+model_path: ./assets/yolov11n-cls/yolov11n-cls.onnx
+model_name: yolov11n-cls
+result_dir: ./output/yolov11n-cls
+device_engine: A1000B0
+logging_level: INFO
+Quant:
+  inputs:
+  - name: images
+    data_reader_method: image_folder_data_reader
+    input_data_set_path: ./calibration_images/yolov11n-cls
+    image_process_config:
+      source_image_format: BGR
+      target_image_format: RGB
+      mean:
+      - 0.0
+      - 0.0
+      - 0.0
+      scale:
+      - 0.00390625
+      - 0.00390625
+      - 0.00390625
+  size_limit: 100
+  accuracy_level: 1
+  calibration_method: percentile_0.999
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2

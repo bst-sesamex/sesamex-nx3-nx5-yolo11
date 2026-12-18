@@ -1,0 +1,10 @@
+conversion/assets/yolov11x-cls/yolov11x-cls.onnx filter=lfs diff=lfs merge=lfs -text
+conversion/assets/yolov11x-det-part1/yolo11x.pt filter=lfs diff=lfs merge=lfs -text
+conversion/assets/yolov11x-det-part1/yolov11x-det-part1.onnx filter=lfs diff=lfs merge=lfs -text
+conversion/assets/yolov11x-det-part2/yolov11x-det-part2.onnx filter=lfs diff=lfs merge=lfs -text
+conversion/assets/yolov11x-pose-part1/yolo11x-pose.pt filter=lfs diff=lfs merge=lfs -text
+conversion/assets/yolov11x-pose-part1/yolov11x-pose-part1.onnx filter=lfs diff=lfs merge=lfs -text
+conversion/assets/yolov11x-pose-part2/yolov11x-pose-part2.onnx filter=lfs diff=lfs merge=lfs -text
+conversion/assets/yolov11x-seg-part1/yolo11x-seg.pt filter=lfs diff=lfs merge=lfs -text
+conversion/assets/yolov11x-seg-part1/yolov11x-seg-part1.onnx filter=lfs diff=lfs merge=lfs -text
+conversion/assets/yolov11x-seg-part2/yolov11x-seg-part2.onnx filter=lfs diff=lfs merge=lfs -text
