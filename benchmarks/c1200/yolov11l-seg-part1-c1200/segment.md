@@ -1,6 +1,6 @@
 # YOLO11 · `yolov11l-seg-part1-c1200`
 
-Instance segmentation · NX-5 (C1200) · BSTNNX `8.3.1-de1720ad` · model `yolov11l-seg` · part 1 of 2 (`part1`)
+Instance segmentation · NX-5000-D016-M · BSTNNX `8.3.1-de1720ad` · model `yolov11l-seg` · part 1 of 2 (`part1`)
 
 Parts in execution order: **`yolov11l-seg-part1-c1200`** → [`yolov11l-seg-part2-c1200`](../../../benchmarks/c1200/yolov11l-seg-part2-c1200/segment.md)
 
@@ -8,7 +8,7 @@ Parts in execution order: **`yolov11l-seg-part1-c1200`** → [`yolov11l-seg-part
 
 | Item | Value |
 |---|---|
-| Board | Aura · NX-5 (C1200) |
+| Board | NX-5000-D016-M |
 | System | BST OS `V2.1.1_20261210-224245_391612`, kernel `6.1.64-rt17` |
 | Runtime | libbsnnrt `0.13.0`, bstnpu `0.2.3`, firmware `master-v8.0.0`, auto engine |
 | Tool | `tools/bench/bsnn_bench` (native C++17 build) |

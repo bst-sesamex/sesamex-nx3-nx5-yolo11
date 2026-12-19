@@ -1,6 +1,6 @@
 # YOLO11 · `yolov11x-pose-part1-a1000`
 
-Pose estimation · NX-3 (A1000) · BSTNNX `8.3.1-de1720ad` · model `yolov11x-pose` · part 1 of 2 (`part1`)
+Pose estimation · NX-3000-D008-M · BSTNNX `8.3.1-de1720ad` · model `yolov11x-pose` · part 1 of 2 (`part1`)
 
 Parts in execution order: **`yolov11x-pose-part1-a1000`** → [`yolov11x-pose-part2-a1000`](../../../benchmarks/a1000/yolov11x-pose-part2-a1000/pose.md)
 
@@ -8,7 +8,7 @@ Parts in execution order: **`yolov11x-pose-part1-a1000`** → [`yolov11x-pose-pa
 
 | Item | Value |
 |---|---|
-| Board | Kalos · NX-3 (A1000) |
+| Board | NX-3000-D008-M |
 | System | BST OS `2.1.0_20261117-001338_371859`, kernel `5.10.59+2.0.0-rt52` |
 | Runtime | libbsnnrt `0.13.0`, bstnpu `0.1.5`, firmware `master-v8.0.0`, auto engine |
 | Tool | `tools/bench/bsnn_bench` (native C++17 build) |
