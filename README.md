@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # YOLO11
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D08-M** and **NX-5000-D16-M**.
 
-Ultralytics YOLO11 (n, s, m, l, x) for object detection, instance segmentation, pose estimation and image classification. The models are compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200); this repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
+Ultralytics YOLO11 (n, s, m, l, x) for object detection, instance segmentation, pose estimation and image classification. The models are compiled with BSTNNX 8.3.1 for both platforms. This repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
 
 ## Overview
 
@@ -27,7 +27,7 @@ Training code is not part of this repository.
 
 ## Supported models
 
-| Model | Task | Input | Parts | NX-3 (A1000) equivalent FPS | NX-5 (C1200) equivalent FPS |
+| Model | Task | Input | Parts | NX-3000-D08-M (FPS) | NX-5000-D16-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `yolov11l-cls` | Image classification | 1x3x224x224 | 1 | [106.94](benchmarks/a1000/yolov11l-cls-a1000/classify.md) | [180.27](benchmarks/c1200/yolov11l-cls-c1200/classify.md) |
 | `yolov11l-det` | Object detection | 1x3x640x640 | 2 | 12.09 ([1](benchmarks/a1000/yolov11l-det-part1-a1000/detect.md) + [2](benchmarks/a1000/yolov11l-det-part2-a1000/detect.md)) | 21.84 ([1](benchmarks/c1200/yolov11l-det-part1-c1200/detect.md) + [2](benchmarks/c1200/yolov11l-det-part2-c1200/detect.md)) |
@@ -54,7 +54,7 @@ Each package runs with random inputs and batch size 1. After one warm-up, a mono
 
 ## Accuracy
 
-| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3 (A1000) INT8 | NX-5 (C1200) INT8 |
+| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3000-D08-M (INT8) | NX-5000-D16-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `yolov11l-cls` | ImageNet-1k val (100 images) | Top-1 / Top-5 (%) | 73.0 / 91.0 | 72.0 / 91.0 | 72.0 / 92.0 |
 | `yolov11l-det` | COCO val2017 (first 200 images) | box mAP50-95 | 0.570 | 0.529 | 0.526 |
@@ -81,48 +81,48 @@ INT8 results are measured on the boards; the FP32 reference runs the float ONNX 
 
 ## Model packages
 
-| Chip | Model | Package directories (execution order) | Size | Config | Report |
+| Platform | Model | Package directories (execution order) | Size | Config | Report |
 |-|-|-|-:|-|-|
-| A1000 | `yolov11l-cls` | `yolov11l-cls-a1000` | 14.0 MiB | [1](conversion/configs/a1000/yolov11l-cls-a1000/classify.yaml) | [1](benchmarks/a1000/yolov11l-cls-a1000/classify.md) |
-| C1200 | `yolov11l-cls` | `yolov11l-cls-c1200` | 14.0 MiB | [1](conversion/configs/c1200/yolov11l-cls-c1200/classify.yaml) | [1](benchmarks/c1200/yolov11l-cls-c1200/classify.md) |
-| A1000 | `yolov11l-det` | `yolov11l-det-part1-a1000` → `yolov11l-det-part2-a1000` | 25.5 MiB | [1](conversion/configs/a1000/yolov11l-det-part1-a1000/detect.yaml) [2](conversion/configs/a1000/yolov11l-det-part2-a1000/detect.yaml) | [1](benchmarks/a1000/yolov11l-det-part1-a1000/detect.md) [2](benchmarks/a1000/yolov11l-det-part2-a1000/detect.md) |
-| C1200 | `yolov11l-det` | `yolov11l-det-part1-c1200` → `yolov11l-det-part2-c1200` | 25.2 MiB | [1](conversion/configs/c1200/yolov11l-det-part1-c1200/detect.yaml) [2](conversion/configs/c1200/yolov11l-det-part2-c1200/detect.yaml) | [1](benchmarks/c1200/yolov11l-det-part1-c1200/detect.md) [2](benchmarks/c1200/yolov11l-det-part2-c1200/detect.md) |
-| A1000 | `yolov11l-pose` | `yolov11l-pose-part1-a1000` → `yolov11l-pose-part2-a1000` | 26.3 MiB | [1](conversion/configs/a1000/yolov11l-pose-part1-a1000/pose.yaml) [2](conversion/configs/a1000/yolov11l-pose-part2-a1000/pose.yaml) | [1](benchmarks/a1000/yolov11l-pose-part1-a1000/pose.md) [2](benchmarks/a1000/yolov11l-pose-part2-a1000/pose.md) |
-| C1200 | `yolov11l-pose` | `yolov11l-pose-part1-c1200` → `yolov11l-pose-part2-c1200` | 26.0 MiB | [1](conversion/configs/c1200/yolov11l-pose-part1-c1200/pose.yaml) [2](conversion/configs/c1200/yolov11l-pose-part2-c1200/pose.yaml) | [1](benchmarks/c1200/yolov11l-pose-part1-c1200/pose.md) [2](benchmarks/c1200/yolov11l-pose-part2-c1200/pose.md) |
-| A1000 | `yolov11l-seg` | `yolov11l-seg-part1-a1000` → `yolov11l-seg-part2-a1000` | 27.7 MiB | [1](conversion/configs/a1000/yolov11l-seg-part1-a1000/segment.yaml) [2](conversion/configs/a1000/yolov11l-seg-part2-a1000/segment.yaml) | [1](benchmarks/a1000/yolov11l-seg-part1-a1000/segment.md) [2](benchmarks/a1000/yolov11l-seg-part2-a1000/segment.md) |
-| C1200 | `yolov11l-seg` | `yolov11l-seg-part1-c1200` → `yolov11l-seg-part2-c1200` | 27.4 MiB | [1](conversion/configs/c1200/yolov11l-seg-part1-c1200/segment.yaml) [2](conversion/configs/c1200/yolov11l-seg-part2-c1200/segment.yaml) | [1](benchmarks/c1200/yolov11l-seg-part1-c1200/segment.md) [2](benchmarks/c1200/yolov11l-seg-part2-c1200/segment.md) |
-| A1000 | `yolov11m-cls` | `yolov11m-cls-a1000` | 11.4 MiB | [1](conversion/configs/a1000/yolov11m-cls-a1000/classify.yaml) | [1](benchmarks/a1000/yolov11m-cls-a1000/classify.md) |
-| C1200 | `yolov11m-cls` | `yolov11m-cls-c1200` | 11.4 MiB | [1](conversion/configs/c1200/yolov11m-cls-c1200/classify.yaml) | [1](benchmarks/c1200/yolov11m-cls-c1200/classify.md) |
-| A1000 | `yolov11m-det` | `yolov11m-det-a1000` | 19.9 MiB | [1](conversion/configs/a1000/yolov11m-det-a1000/detect.yaml) | [1](benchmarks/a1000/yolov11m-det-a1000/detect.md) |
-| C1200 | `yolov11m-det` | `yolov11m-det-c1200` | 19.9 MiB | [1](conversion/configs/c1200/yolov11m-det-c1200/detect.yaml) | [1](benchmarks/c1200/yolov11m-det-c1200/detect.md) |
-| A1000 | `yolov11m-pose` | `yolov11m-pose-a1000` | 20.7 MiB | [1](conversion/configs/a1000/yolov11m-pose-a1000/pose.yaml) | [1](benchmarks/a1000/yolov11m-pose-a1000/pose.md) |
-| C1200 | `yolov11m-pose` | `yolov11m-pose-c1200` | 20.7 MiB | [1](conversion/configs/c1200/yolov11m-pose-c1200/pose.yaml) | [1](benchmarks/c1200/yolov11m-pose-c1200/pose.md) |
-| A1000 | `yolov11m-seg` | `yolov11m-seg-a1000` | 22.2 MiB | [1](conversion/configs/a1000/yolov11m-seg-a1000/segment.yaml) | [1](benchmarks/a1000/yolov11m-seg-a1000/segment.md) |
-| C1200 | `yolov11m-seg` | `yolov11m-seg-c1200` | 22.2 MiB | [1](conversion/configs/c1200/yolov11m-seg-c1200/segment.yaml) | [1](benchmarks/c1200/yolov11m-seg-c1200/segment.md) |
-| A1000 | `yolov11n-cls` | `yolov11n-cls-a1000` | 2.9 MiB | [1](conversion/configs/a1000/yolov11n-cls-a1000/classify.yaml) | [1](benchmarks/a1000/yolov11n-cls-a1000/classify.md) |
-| C1200 | `yolov11n-cls` | `yolov11n-cls-c1200` | 2.9 MiB | [1](conversion/configs/c1200/yolov11n-cls-c1200/classify.yaml) | [1](benchmarks/c1200/yolov11n-cls-c1200/classify.md) |
-| A1000 | `yolov11n-det` | `yolov11n-det-a1000` | 2.8 MiB | [1](conversion/configs/a1000/yolov11n-det-a1000/detect.yaml) | [1](benchmarks/a1000/yolov11n-det-a1000/detect.md) |
-| C1200 | `yolov11n-det` | `yolov11n-det-c1200` | 2.8 MiB | [1](conversion/configs/c1200/yolov11n-det-c1200/detect.yaml) | [1](benchmarks/c1200/yolov11n-det-c1200/detect.md) |
-| A1000 | `yolov11n-pose` | `yolov11n-pose-a1000` | 3.2 MiB | [1](conversion/configs/a1000/yolov11n-pose-a1000/pose.yaml) | [1](benchmarks/a1000/yolov11n-pose-a1000/pose.md) |
-| C1200 | `yolov11n-pose` | `yolov11n-pose-c1200` | 3.2 MiB | [1](conversion/configs/c1200/yolov11n-pose-c1200/pose.yaml) | [1](benchmarks/c1200/yolov11n-pose-c1200/pose.md) |
-| A1000 | `yolov11n-seg` | `yolov11n-seg-a1000` | 3.2 MiB | [1](conversion/configs/a1000/yolov11n-seg-a1000/segment.yaml) | [1](benchmarks/a1000/yolov11n-seg-a1000/segment.md) |
-| C1200 | `yolov11n-seg` | `yolov11n-seg-c1200` | 3.2 MiB | [1](conversion/configs/c1200/yolov11n-seg-c1200/segment.yaml) | [1](benchmarks/c1200/yolov11n-seg-c1200/segment.md) |
-| A1000 | `yolov11s-cls` | `yolov11s-cls-a1000` | 6.7 MiB | [1](conversion/configs/a1000/yolov11s-cls-a1000/classify.yaml) | [1](benchmarks/a1000/yolov11s-cls-a1000/classify.md) |
-| C1200 | `yolov11s-cls` | `yolov11s-cls-c1200` | 6.7 MiB | [1](conversion/configs/c1200/yolov11s-cls-c1200/classify.yaml) | [1](benchmarks/c1200/yolov11s-cls-c1200/classify.md) |
-| A1000 | `yolov11s-det` | `yolov11s-det-a1000` | 9.6 MiB | [1](conversion/configs/a1000/yolov11s-det-a1000/detect.yaml) | [1](benchmarks/a1000/yolov11s-det-a1000/detect.md) |
-| C1200 | `yolov11s-det` | `yolov11s-det-c1200` | 9.6 MiB | [1](conversion/configs/c1200/yolov11s-det-c1200/detect.yaml) | [1](benchmarks/c1200/yolov11s-det-c1200/detect.md) |
-| A1000 | `yolov11s-pose` | `yolov11s-pose-a1000` | 10.2 MiB | [1](conversion/configs/a1000/yolov11s-pose-a1000/pose.yaml) | [1](benchmarks/a1000/yolov11s-pose-a1000/pose.md) |
-| C1200 | `yolov11s-pose` | `yolov11s-pose-c1200` | 10.2 MiB | [1](conversion/configs/c1200/yolov11s-pose-c1200/pose.yaml) | [1](benchmarks/c1200/yolov11s-pose-c1200/pose.md) |
-| A1000 | `yolov11s-seg` | `yolov11s-seg-a1000` | 10.2 MiB | [1](conversion/configs/a1000/yolov11s-seg-a1000/segment.yaml) | [1](benchmarks/a1000/yolov11s-seg-a1000/segment.md) |
-| C1200 | `yolov11s-seg` | `yolov11s-seg-c1200` | 10.2 MiB | [1](conversion/configs/c1200/yolov11s-seg-c1200/segment.yaml) | [1](benchmarks/c1200/yolov11s-seg-c1200/segment.md) |
-| A1000 | `yolov11x-cls` | `yolov11x-cls-a1000` | 28.9 MiB | [1](conversion/configs/a1000/yolov11x-cls-a1000/classify.yaml) | [1](benchmarks/a1000/yolov11x-cls-a1000/classify.md) |
-| C1200 | `yolov11x-cls` | `yolov11x-cls-c1200` | 28.9 MiB | [1](conversion/configs/c1200/yolov11x-cls-c1200/classify.yaml) | [1](benchmarks/c1200/yolov11x-cls-c1200/classify.md) |
-| A1000 | `yolov11x-det` | `yolov11x-det-part1-a1000` → `yolov11x-det-part2-a1000` | 55.9 MiB | [1](conversion/configs/a1000/yolov11x-det-part1-a1000/detect.yaml) [2](conversion/configs/a1000/yolov11x-det-part2-a1000/detect.yaml) | [1](benchmarks/a1000/yolov11x-det-part1-a1000/detect.md) [2](benchmarks/a1000/yolov11x-det-part2-a1000/detect.md) |
-| C1200 | `yolov11x-det` | `yolov11x-det-part1-c1200` → `yolov11x-det-part2-c1200` | 55.6 MiB | [1](conversion/configs/c1200/yolov11x-det-part1-c1200/detect.yaml) [2](conversion/configs/c1200/yolov11x-det-part2-c1200/detect.yaml) | [1](benchmarks/c1200/yolov11x-det-part1-c1200/detect.md) [2](benchmarks/c1200/yolov11x-det-part2-c1200/detect.md) |
-| A1000 | `yolov11x-pose` | `yolov11x-pose-part1-a1000` → `yolov11x-pose-part2-a1000` | 57.7 MiB | [1](conversion/configs/a1000/yolov11x-pose-part1-a1000/pose.yaml) [2](conversion/configs/a1000/yolov11x-pose-part2-a1000/pose.yaml) | [1](benchmarks/a1000/yolov11x-pose-part1-a1000/pose.md) [2](benchmarks/a1000/yolov11x-pose-part2-a1000/pose.md) |
-| C1200 | `yolov11x-pose` | `yolov11x-pose-part1-c1200` → `yolov11x-pose-part2-c1200` | 57.4 MiB | [1](conversion/configs/c1200/yolov11x-pose-part1-c1200/pose.yaml) [2](conversion/configs/c1200/yolov11x-pose-part2-c1200/pose.yaml) | [1](benchmarks/c1200/yolov11x-pose-part1-c1200/pose.md) [2](benchmarks/c1200/yolov11x-pose-part2-c1200/pose.md) |
-| A1000 | `yolov11x-seg` | `yolov11x-seg-part1-a1000` → `yolov11x-seg-part2-a1000` | 60.9 MiB | [1](conversion/configs/a1000/yolov11x-seg-part1-a1000/segment.yaml) [2](conversion/configs/a1000/yolov11x-seg-part2-a1000/segment.yaml) | [1](benchmarks/a1000/yolov11x-seg-part1-a1000/segment.md) [2](benchmarks/a1000/yolov11x-seg-part2-a1000/segment.md) |
-| C1200 | `yolov11x-seg` | `yolov11x-seg-part1-c1200` → `yolov11x-seg-part2-c1200` | 60.6 MiB | [1](conversion/configs/c1200/yolov11x-seg-part1-c1200/segment.yaml) [2](conversion/configs/c1200/yolov11x-seg-part2-c1200/segment.yaml) | [1](benchmarks/c1200/yolov11x-seg-part1-c1200/segment.md) [2](benchmarks/c1200/yolov11x-seg-part2-c1200/segment.md) |
+| NX-3000-D08-M | `yolov11l-cls` | `yolov11l-cls-a1000` | 14.0 MiB | [1](conversion/configs/a1000/yolov11l-cls-a1000/classify.yaml) | [1](benchmarks/a1000/yolov11l-cls-a1000/classify.md) |
+| NX-5000-D16-M | `yolov11l-cls` | `yolov11l-cls-c1200` | 14.0 MiB | [1](conversion/configs/c1200/yolov11l-cls-c1200/classify.yaml) | [1](benchmarks/c1200/yolov11l-cls-c1200/classify.md) |
+| NX-3000-D08-M | `yolov11l-det` | `yolov11l-det-part1-a1000` → `yolov11l-det-part2-a1000` | 25.5 MiB | [1](conversion/configs/a1000/yolov11l-det-part1-a1000/detect.yaml) [2](conversion/configs/a1000/yolov11l-det-part2-a1000/detect.yaml) | [1](benchmarks/a1000/yolov11l-det-part1-a1000/detect.md) [2](benchmarks/a1000/yolov11l-det-part2-a1000/detect.md) |
+| NX-5000-D16-M | `yolov11l-det` | `yolov11l-det-part1-c1200` → `yolov11l-det-part2-c1200` | 25.2 MiB | [1](conversion/configs/c1200/yolov11l-det-part1-c1200/detect.yaml) [2](conversion/configs/c1200/yolov11l-det-part2-c1200/detect.yaml) | [1](benchmarks/c1200/yolov11l-det-part1-c1200/detect.md) [2](benchmarks/c1200/yolov11l-det-part2-c1200/detect.md) |
+| NX-3000-D08-M | `yolov11l-pose` | `yolov11l-pose-part1-a1000` → `yolov11l-pose-part2-a1000` | 26.3 MiB | [1](conversion/configs/a1000/yolov11l-pose-part1-a1000/pose.yaml) [2](conversion/configs/a1000/yolov11l-pose-part2-a1000/pose.yaml) | [1](benchmarks/a1000/yolov11l-pose-part1-a1000/pose.md) [2](benchmarks/a1000/yolov11l-pose-part2-a1000/pose.md) |
+| NX-5000-D16-M | `yolov11l-pose` | `yolov11l-pose-part1-c1200` → `yolov11l-pose-part2-c1200` | 26.0 MiB | [1](conversion/configs/c1200/yolov11l-pose-part1-c1200/pose.yaml) [2](conversion/configs/c1200/yolov11l-pose-part2-c1200/pose.yaml) | [1](benchmarks/c1200/yolov11l-pose-part1-c1200/pose.md) [2](benchmarks/c1200/yolov11l-pose-part2-c1200/pose.md) |
+| NX-3000-D08-M | `yolov11l-seg` | `yolov11l-seg-part1-a1000` → `yolov11l-seg-part2-a1000` | 27.7 MiB | [1](conversion/configs/a1000/yolov11l-seg-part1-a1000/segment.yaml) [2](conversion/configs/a1000/yolov11l-seg-part2-a1000/segment.yaml) | [1](benchmarks/a1000/yolov11l-seg-part1-a1000/segment.md) [2](benchmarks/a1000/yolov11l-seg-part2-a1000/segment.md) |
+| NX-5000-D16-M | `yolov11l-seg` | `yolov11l-seg-part1-c1200` → `yolov11l-seg-part2-c1200` | 27.4 MiB | [1](conversion/configs/c1200/yolov11l-seg-part1-c1200/segment.yaml) [2](conversion/configs/c1200/yolov11l-seg-part2-c1200/segment.yaml) | [1](benchmarks/c1200/yolov11l-seg-part1-c1200/segment.md) [2](benchmarks/c1200/yolov11l-seg-part2-c1200/segment.md) |
+| NX-3000-D08-M | `yolov11m-cls` | `yolov11m-cls-a1000` | 11.4 MiB | [1](conversion/configs/a1000/yolov11m-cls-a1000/classify.yaml) | [1](benchmarks/a1000/yolov11m-cls-a1000/classify.md) |
+| NX-5000-D16-M | `yolov11m-cls` | `yolov11m-cls-c1200` | 11.4 MiB | [1](conversion/configs/c1200/yolov11m-cls-c1200/classify.yaml) | [1](benchmarks/c1200/yolov11m-cls-c1200/classify.md) |
+| NX-3000-D08-M | `yolov11m-det` | `yolov11m-det-a1000` | 19.9 MiB | [1](conversion/configs/a1000/yolov11m-det-a1000/detect.yaml) | [1](benchmarks/a1000/yolov11m-det-a1000/detect.md) |
+| NX-5000-D16-M | `yolov11m-det` | `yolov11m-det-c1200` | 19.9 MiB | [1](conversion/configs/c1200/yolov11m-det-c1200/detect.yaml) | [1](benchmarks/c1200/yolov11m-det-c1200/detect.md) |
+| NX-3000-D08-M | `yolov11m-pose` | `yolov11m-pose-a1000` | 20.7 MiB | [1](conversion/configs/a1000/yolov11m-pose-a1000/pose.yaml) | [1](benchmarks/a1000/yolov11m-pose-a1000/pose.md) |
+| NX-5000-D16-M | `yolov11m-pose` | `yolov11m-pose-c1200` | 20.7 MiB | [1](conversion/configs/c1200/yolov11m-pose-c1200/pose.yaml) | [1](benchmarks/c1200/yolov11m-pose-c1200/pose.md) |
+| NX-3000-D08-M | `yolov11m-seg` | `yolov11m-seg-a1000` | 22.2 MiB | [1](conversion/configs/a1000/yolov11m-seg-a1000/segment.yaml) | [1](benchmarks/a1000/yolov11m-seg-a1000/segment.md) |
+| NX-5000-D16-M | `yolov11m-seg` | `yolov11m-seg-c1200` | 22.2 MiB | [1](conversion/configs/c1200/yolov11m-seg-c1200/segment.yaml) | [1](benchmarks/c1200/yolov11m-seg-c1200/segment.md) |
+| NX-3000-D08-M | `yolov11n-cls` | `yolov11n-cls-a1000` | 2.9 MiB | [1](conversion/configs/a1000/yolov11n-cls-a1000/classify.yaml) | [1](benchmarks/a1000/yolov11n-cls-a1000/classify.md) |
+| NX-5000-D16-M | `yolov11n-cls` | `yolov11n-cls-c1200` | 2.9 MiB | [1](conversion/configs/c1200/yolov11n-cls-c1200/classify.yaml) | [1](benchmarks/c1200/yolov11n-cls-c1200/classify.md) |
+| NX-3000-D08-M | `yolov11n-det` | `yolov11n-det-a1000` | 2.8 MiB | [1](conversion/configs/a1000/yolov11n-det-a1000/detect.yaml) | [1](benchmarks/a1000/yolov11n-det-a1000/detect.md) |
+| NX-5000-D16-M | `yolov11n-det` | `yolov11n-det-c1200` | 2.8 MiB | [1](conversion/configs/c1200/yolov11n-det-c1200/detect.yaml) | [1](benchmarks/c1200/yolov11n-det-c1200/detect.md) |
+| NX-3000-D08-M | `yolov11n-pose` | `yolov11n-pose-a1000` | 3.2 MiB | [1](conversion/configs/a1000/yolov11n-pose-a1000/pose.yaml) | [1](benchmarks/a1000/yolov11n-pose-a1000/pose.md) |
+| NX-5000-D16-M | `yolov11n-pose` | `yolov11n-pose-c1200` | 3.2 MiB | [1](conversion/configs/c1200/yolov11n-pose-c1200/pose.yaml) | [1](benchmarks/c1200/yolov11n-pose-c1200/pose.md) |
+| NX-3000-D08-M | `yolov11n-seg` | `yolov11n-seg-a1000` | 3.2 MiB | [1](conversion/configs/a1000/yolov11n-seg-a1000/segment.yaml) | [1](benchmarks/a1000/yolov11n-seg-a1000/segment.md) |
+| NX-5000-D16-M | `yolov11n-seg` | `yolov11n-seg-c1200` | 3.2 MiB | [1](conversion/configs/c1200/yolov11n-seg-c1200/segment.yaml) | [1](benchmarks/c1200/yolov11n-seg-c1200/segment.md) |
+| NX-3000-D08-M | `yolov11s-cls` | `yolov11s-cls-a1000` | 6.7 MiB | [1](conversion/configs/a1000/yolov11s-cls-a1000/classify.yaml) | [1](benchmarks/a1000/yolov11s-cls-a1000/classify.md) |
+| NX-5000-D16-M | `yolov11s-cls` | `yolov11s-cls-c1200` | 6.7 MiB | [1](conversion/configs/c1200/yolov11s-cls-c1200/classify.yaml) | [1](benchmarks/c1200/yolov11s-cls-c1200/classify.md) |
+| NX-3000-D08-M | `yolov11s-det` | `yolov11s-det-a1000` | 9.6 MiB | [1](conversion/configs/a1000/yolov11s-det-a1000/detect.yaml) | [1](benchmarks/a1000/yolov11s-det-a1000/detect.md) |
+| NX-5000-D16-M | `yolov11s-det` | `yolov11s-det-c1200` | 9.6 MiB | [1](conversion/configs/c1200/yolov11s-det-c1200/detect.yaml) | [1](benchmarks/c1200/yolov11s-det-c1200/detect.md) |
+| NX-3000-D08-M | `yolov11s-pose` | `yolov11s-pose-a1000` | 10.2 MiB | [1](conversion/configs/a1000/yolov11s-pose-a1000/pose.yaml) | [1](benchmarks/a1000/yolov11s-pose-a1000/pose.md) |
+| NX-5000-D16-M | `yolov11s-pose` | `yolov11s-pose-c1200` | 10.2 MiB | [1](conversion/configs/c1200/yolov11s-pose-c1200/pose.yaml) | [1](benchmarks/c1200/yolov11s-pose-c1200/pose.md) |
+| NX-3000-D08-M | `yolov11s-seg` | `yolov11s-seg-a1000` | 10.2 MiB | [1](conversion/configs/a1000/yolov11s-seg-a1000/segment.yaml) | [1](benchmarks/a1000/yolov11s-seg-a1000/segment.md) |
+| NX-5000-D16-M | `yolov11s-seg` | `yolov11s-seg-c1200` | 10.2 MiB | [1](conversion/configs/c1200/yolov11s-seg-c1200/segment.yaml) | [1](benchmarks/c1200/yolov11s-seg-c1200/segment.md) |
+| NX-3000-D08-M | `yolov11x-cls` | `yolov11x-cls-a1000` | 28.9 MiB | [1](conversion/configs/a1000/yolov11x-cls-a1000/classify.yaml) | [1](benchmarks/a1000/yolov11x-cls-a1000/classify.md) |
+| NX-5000-D16-M | `yolov11x-cls` | `yolov11x-cls-c1200` | 28.9 MiB | [1](conversion/configs/c1200/yolov11x-cls-c1200/classify.yaml) | [1](benchmarks/c1200/yolov11x-cls-c1200/classify.md) |
+| NX-3000-D08-M | `yolov11x-det` | `yolov11x-det-part1-a1000` → `yolov11x-det-part2-a1000` | 55.9 MiB | [1](conversion/configs/a1000/yolov11x-det-part1-a1000/detect.yaml) [2](conversion/configs/a1000/yolov11x-det-part2-a1000/detect.yaml) | [1](benchmarks/a1000/yolov11x-det-part1-a1000/detect.md) [2](benchmarks/a1000/yolov11x-det-part2-a1000/detect.md) |
+| NX-5000-D16-M | `yolov11x-det` | `yolov11x-det-part1-c1200` → `yolov11x-det-part2-c1200` | 55.6 MiB | [1](conversion/configs/c1200/yolov11x-det-part1-c1200/detect.yaml) [2](conversion/configs/c1200/yolov11x-det-part2-c1200/detect.yaml) | [1](benchmarks/c1200/yolov11x-det-part1-c1200/detect.md) [2](benchmarks/c1200/yolov11x-det-part2-c1200/detect.md) |
+| NX-3000-D08-M | `yolov11x-pose` | `yolov11x-pose-part1-a1000` → `yolov11x-pose-part2-a1000` | 57.7 MiB | [1](conversion/configs/a1000/yolov11x-pose-part1-a1000/pose.yaml) [2](conversion/configs/a1000/yolov11x-pose-part2-a1000/pose.yaml) | [1](benchmarks/a1000/yolov11x-pose-part1-a1000/pose.md) [2](benchmarks/a1000/yolov11x-pose-part2-a1000/pose.md) |
+| NX-5000-D16-M | `yolov11x-pose` | `yolov11x-pose-part1-c1200` → `yolov11x-pose-part2-c1200` | 57.4 MiB | [1](conversion/configs/c1200/yolov11x-pose-part1-c1200/pose.yaml) [2](conversion/configs/c1200/yolov11x-pose-part2-c1200/pose.yaml) | [1](benchmarks/c1200/yolov11x-pose-part1-c1200/pose.md) [2](benchmarks/c1200/yolov11x-pose-part2-c1200/pose.md) |
+| NX-3000-D08-M | `yolov11x-seg` | `yolov11x-seg-part1-a1000` → `yolov11x-seg-part2-a1000` | 60.9 MiB | [1](conversion/configs/a1000/yolov11x-seg-part1-a1000/segment.yaml) [2](conversion/configs/a1000/yolov11x-seg-part2-a1000/segment.yaml) | [1](benchmarks/a1000/yolov11x-seg-part1-a1000/segment.md) [2](benchmarks/a1000/yolov11x-seg-part2-a1000/segment.md) |
+| NX-5000-D16-M | `yolov11x-seg` | `yolov11x-seg-part1-c1200` → `yolov11x-seg-part2-c1200` | 60.6 MiB | [1](conversion/configs/c1200/yolov11x-seg-part1-c1200/segment.yaml) [2](conversion/configs/c1200/yolov11x-seg-part2-c1200/segment.yaml) | [1](benchmarks/c1200/yolov11x-seg-part1-c1200/segment.md) [2](benchmarks/c1200/yolov11x-seg-part2-c1200/segment.md) |
 
 The model packages are stored in this repository under `model/<chip>/<package>/` and can be used on the board right after cloning. Run `sh tools/verify.sh --chip <chip> <model>` to check every file against the SHA256 in `manifest.yaml`.
 
@@ -154,7 +154,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# On the board, from the repository root (use --chip a1000 on NX-3)
+# On the board, from the repository root (use --chip a1000 on NX-3000-D08-M)
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 yolov11l-cls
 sh tools/run.sh yolov11l-cls --chip c1200
